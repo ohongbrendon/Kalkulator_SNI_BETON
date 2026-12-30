@@ -1,0 +1,25 @@
+name: Uji
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  uji:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Uji hitungan dan gambar
+        run: python -m unittest -v
+      - name: Uji jendela dapat dibuka dan menghitung
+        run: python -c "import kalkulator_sni as k; a = k.Aplikasi(); a.update(); a.tambah(); assert len(a.daftar) == 1; a.destroy()"

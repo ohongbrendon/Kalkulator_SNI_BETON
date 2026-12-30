@@ -1,0 +1,20 @@
+# Dokumen SNI berhak cipta BSN: jangan diunggah
+*.pdf
+
+# Hasil build; exe dibagikan lewat GitHub Releases
+*.exe
+*.spec
+build/
+dist/
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Keluaran program
+*.csv
+
+.vscode/
+.idea/
+.claude/

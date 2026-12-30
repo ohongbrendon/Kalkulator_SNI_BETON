@@ -1,0 +1,25 @@
+name: Rilis
+
+# Jalankan dengan mendorong tag versi, misalnya: git tag v1.0.0 && git push origin v1.0.0
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: python -m unittest
+      - run: python -m pip install pyinstaller
+      - run: python -m PyInstaller --onefile --windowed --name Kalkulator_SNI_Beton kalkulator_sni.py
+      - name: Terbitkan exe di Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME dist/Kalkulator_SNI_Beton.exe --title $env:GITHUB_REF_NAME --generate-notes
