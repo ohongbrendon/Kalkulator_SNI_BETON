@@ -1,6 +1,6 @@
 # Kalkulator Tulangan Beton SNI 2847:2019
 
-Aplikasi desktop untuk menghitung **tulangan minimum dan maksimum** balok, kolom, dan pelat beton bertulang. Setiap hasil disertai rumus, substitusi angka, dan nomor pasal SNI 2847:2019 beserta halamannya.
+Aplikasi desktop dan halaman web untuk menghitung **tulangan minimum dan maksimum** balok, kolom, dan pelat beton bertulang. Setiap hasil disertai rumus, substitusi angka, dan nomor pasal SNI 2847:2019 beserta halamannya.
 
 ![Tampilan balok](docs/balok.png)
 
@@ -18,6 +18,8 @@ Aplikasi desktop untuk menghitung **tulangan minimum dan maksimum** balok, kolom
 | ![Tampilan kolom](docs/kolom.png) | ![Tampilan pelat](docs/pelat.png) |
 
 ## Cara memakai
+
+**Di browser, komputer atau HP:** unduh [index.html](index.html), lalu buka. Halaman ini satu file, berjalan tanpa internet, dan data yang diisi hanya tersimpan di browser Anda.
 
 **Windows, tanpa Python:** unduh `Kalkulator_SNI_Beton.exe` dari halaman [Releases](../../releases), lalu klik dua kali. File ini tidak bertanda tangan digital, sehingga Windows mungkin menampilkan peringatan.
 
@@ -68,11 +70,15 @@ Daftar lengkapnya ada di `PASAL` dalam [sni2847.py](sni2847.py).
 | `sni2847.py` | Rumus dan daftar pasal, tanpa tampilan |
 | `gambar.py` | Penyusunan batang dan gambar penampang |
 | `kalkulator_sni.py` | Tampilan aplikasi |
+| `index.html` | Versi web: hitungan, gambar, dan tampilan dalam satu file |
 | `test_sni2847.py` | Pengujian terhadap hitungan tangan |
+| `test_html.py` | Membandingkan hasil `index.html` dengan versi Python (memakai Edge atau Chrome) |
 
 ```
 python -m unittest
 ```
+
+Rumus ada di dua tempat, yaitu `sni2847.py` dan `index.html`. Bila salah satunya diubah, ubah juga yang lain; `test_html.py` gagal bila hasilnya berbeda.
 
 Pengujian berjalan otomatis pada setiap push ke `main` dan pull request. Untuk merilis exe baru, dorong tag versi:
 
