@@ -1,5 +1,10 @@
-"""Ilustrasi penampang berskala. susun() menghitung posisi (mm), lukis() menggambar ke Canvas."""
+"""Ilustrasi penampang dan potongan memanjang.
+
+susun() dan susun_panjang() menghitung posisi, lukis() dan lukis_panjang() menggambar ke Canvas.
+"""
 from math import cos, pi, sin
+
+from sni2847 import f
 
 BETON, GARIS, SENGKANG, BAJA, UKUR = "#e3e3df", "#555555", "#1f6fa8", "#b3261e", "#555555"
 
@@ -98,6 +103,108 @@ def susun(g, maks=False):
             r["catatan"].append(f"Satu lapis hanya muat {pasang} dari {n} batang.")
     r["label"].append(f"Sengkang {g['sengkang']}")
     return r
+
+
+def susun_panjang(g, lebar, tinggi=360):
+    """Potongan memanjang (piksel), memakai tulangan minimum. Balok mendatar, kolom tegak.
+
+    Arah memanjang berskala; tebal komponen dibatasi agar tetap terbaca.
+    kotak (x, y, w, h); garis (jenis, x1, y1, x2, y2); ukur (x1, y1, x2, y2);
+    teks (x, y, isi, rata) dengan y = tengah huruf.
+    """
+    p, balok = g["panjang"], g["jenis"] == "balok"
+    r = {"tinggi": 0, "kotak": [], "garis": [], "ukur": [], "teks": [], "label": []}
+    L, zona, c = p["panjang"], p["zona"], g["selimut"]
+    tumpu = 26                                   # tebal gambar kolom / balok penumpu
+    pj = (lebar if balok else tinggi) - 2 * tumpu - 16
+    k = pj / L
+    dim = g["h"] if balok else g["b"]
+    tb = min(100, max(56, dim * k))
+    kt = tb / dim
+    awal = tumpu + 8                             # muka tumpuan, arah memanjang
+    sisi = 42 if balok else (lebar - tb) / 2 - 20
+
+    def garis(jenis, u1, v1, u2, v2):
+        r["garis"].append((jenis, u1, v1, u2, v2) if balok else (jenis, v1, u1, v2, u2))
+
+    def kotak(u, v, pu, pv):
+        r["kotak"].append((u, v, pu, pv) if balok else (v, u, pv, pu))
+
+    for u in (8, awal + pj):
+        kotak(u, sisi - 16, tumpu, tb + 32)
+    kotak(awal, sisi, pj, tb)
+    for x in p["x"]:
+        garis("sengkang", awal + x * k, sisi + c * kt, awal + x * k, sisi + tb - c * kt)
+    batang = sorted(t[1 if balok else 0] for t in susun(g)["batang"])
+    for i, v in enumerate(batang):
+        if i == 0 or v - batang[i - 1] > 1:
+            garis("baja", 8, sisi + v * kt, awal + pj + tumpu, sisi + v * kt)
+
+    s = f"D{f(g['ds'])}-"
+    ruas = [(0, L, g["s1"])]
+    if zona and not p["penuh"]:
+        ruas = [(0, zona, g["s1"]), (zona, L - zona, g["s2"]), (L - zona, L, g["s1"])]
+    for i, (a, b, spasi) in enumerate(ruas):
+        u1, u2, isi = awal + a * k, awal + b * k, s + str(spasi)
+        sambung = g["sistem"] == 2 and i == 1
+        if balok:
+            y = sisi + tb + 30
+            r["ukur"].append((u1, y, u2, y))
+            r["teks"] += [((u1 + u2) / 2, y + 11, f(b - a), "tengah"), ((u1 + u2) / 2, y + 27, isi, "tengah")]
+            if sambung:
+                r["ukur"].append((u1, 26, u2, 26))
+                r["teks"].append(((u1 + u2) / 2, 14, "Sambungan lewatan di sini", "tengah"))
+        else:
+            x = sisi + tb + 28
+            r["ukur"].append((x, u1, x, u2))
+            baris = [f(b - a), isi] + (["Sambungan", "di sini"] if sambung else [])
+            for j, t in enumerate(baris):
+                r["teks"].append((x + 8, (u1 + u2) / 2 + (j - (len(baris) - 1) / 2) * 16, t, "kiri"))
+    if balok:
+        y = sisi + tb + 72
+        r["ukur"].append((awal, y, awal + pj, y))
+        r["teks"].append((lebar / 2, y + 11, f"ℓn = {f(L)}", "tengah"))
+        r["tinggi"] = y + 22
+    else:
+        x = sisi - 24
+        r["ukur"].append((x, awal, x, awal + pj))
+        r["teks"].append((x - 6, tinggi / 2, f"ℓu = {f(L)}", "kanan"))
+        r["tinggi"] = tinggi
+
+    D = f"D{g['db']:g}"
+    if balok:
+        r["label"].append(f"Atas {g['natas']}{D}, bawah {g['nmin']}{D}" + (" menerus" if g["sistem"] else ""))
+    else:
+        r["label"].append(f"Tulangan utama {g['nmin']}{D}")
+    kaki = f"{g['kaki']}D{f(g['ds'])}" if balok else f"D{f(g['ds'])}"
+    r["label"].append(f"Sengkang {kaki}: {len(p['x'])} buah")
+    r["label"].append("Tebal komponen tidak berskala")
+    return r
+
+
+def lukis_panjang(cv, g):
+    cv.delete("all")
+    if not g:
+        return
+    lebar, tinggi = cv.winfo_width(), cv.winfo_height()
+    kecil = ("Segoe UI", 9)
+    if not g.get("panjang"):
+        teks = "Pelat tidak memakai potongan memanjang." if g["jenis"] == "pelat" else "Isi ℓn atau ℓu untuk potongan memanjang."
+        cv.create_text(lebar / 2, tinggi / 2, text=teks, width=lebar - 20, font=kecil)
+        return
+    s = susun_panjang(g, lebar, max(240, tinggi - 70))
+    y0 = max(0, (tinggi - 60 - s["tinggi"]) / 2)
+    for x, y, w, h in s["kotak"]:
+        cv.create_rectangle(x, y0 + y, x + w, y0 + y + h, fill=BETON, outline=GARIS)
+    for jenis, x1, y1, x2, y2 in s["garis"]:
+        cv.create_line(x1, y0 + y1, x2, y0 + y2, fill=BAJA if jenis == "baja" else SENGKANG,
+                       width=3 if jenis == "baja" else 1.5)
+    for x1, y1, x2, y2 in s["ukur"]:
+        cv.create_line(x1, y0 + y1, x2, y0 + y2, fill=UKUR, arrow="both", arrowshape=(6, 7, 3))
+    for x, y, isi, rata in s["teks"]:
+        cv.create_text(x, y0 + y, text=isi, font=kecil, anchor={"tengah": "center", "kiri": "w", "kanan": "e"}[rata])
+    cv.create_text(lebar / 2, y0 + s["tinggi"] + 4, text="\n".join(s["label"]), font=kecil, anchor="n",
+                   justify="center", width=lebar - 12)
 
 
 def lukis(cv, g, maks=False):

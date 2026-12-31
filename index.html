@@ -34,6 +34,7 @@ form .kuat{width:100%;margin:10px 0}
 .angka strong{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
 .gambar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .gambar.pelat{grid-template-columns:minmax(0,1fr)}
+.panjang{grid-column:1/-1}
 figure{margin:0;text-align:center;font-size:14px}
 figure svg{display:block;width:100%;margin:4px auto}
 figure text{fill:var(--ink);font-size:13px}
@@ -108,7 +109,7 @@ summary{cursor:pointer;font-weight:600;padding:10px 0}
 
 <script id="data">
 // Salinan PASAL, PANDUAN_LAPIS, DAERAH, SISTEM dari sni2847.py; kesamaannya diuji test_html.py.
-const PASAL = {"7.3.3.1": [121, "Pelat satu arah nonprategang: εt sekurang-kurangnya 0,004."], "7.6.1.1": [123, "As,min pelat satu arah. fy < 420: 0,0020Ag. fy ≥ 420: terbesar dari 0,0018·420/fy·Ag dan 0,0014Ag."], "7.7.2.3": [126, "Pelat satu arah: spasi maksimum tulangan ulir 3h dan 450 mm."], "7.7.3.1": [127, "Gaya tarik atau tekan pada tulangan di setiap penampang pelat harus disediakan pada tiap sisi penampang."], "7.7.3.8.2": [128, "Pelat satu arah: sedikitnya ¼ tulangan momen positif maksimum diteruskan sepanjang bawah pelat ke tumpuan, minimal 150 mm (selain tumpuan sederhana)."], "8.3.3.1": [136, "Pelat dua arah nonprategang: εt sekurang-kurangnya 0,004."], "8.6.1.1": [145, "As,min pelat dua arah, dekat muka tarik pada arah yang ditinjau. fy < 420: 0,0020Ag. fy ≥ 420: terbesar dari 0,0018·420/fy·Ag dan 0,0014Ag."], "8.7.2.2": [149, "Pelat dua arah solid: spasi maksimum 2h dan 450 mm pada penampang kritis; 3h dan 450 mm pada penampang lainnya."], "8.7.3.1": [150, "Sudut luar pelat dua arah yang ditumpu dinding tepi atau balok tepi dengan αf > 1,0: tulangan atas DAN bawah harus didesain untuk Mu sebesar momen positif maksimum panel."], "8.7.3.1.2": [150, "Tulangan sudut dipasang sejauh 1/5 bentang terpanjang dari sudut, pada tiap arah."], "8.7.4.1.1": [151, "Tepi diskontinu pelat dua arah: tulangan momen positif diteruskan ke tepi dan tertanam minimal 150 mm; tulangan momen negatif diangkur ke balok tepi, kolom, atau dinding."], "8.7.4.1.3": [151, "Pelat dua arah tanpa balok: panjang tulangan atas dan bawah minimal sesuai Gambar 8.7.4.1.3a (hlm. 152). Penjelasan: bila ℓn/h < 15, pertimbangkan tulangan atas menerus."], "8.7.4.2.1": [153, "Pelat tanpa balok: semua tulangan bawah lajur kolom harus menerus atau disambung penuh."], "9.3.3.1": [181, "Balok nonprategang dengan Pu < 0,10f'c·Ag: εt sekurang-kurangnya 0,004."], "9.6.1.2": [189, "As,min balok: terbesar dari 0,25√f'c/fy·bw·d dan 1,4/fy·bw·d. Balok statis tertentu dengan sayap tertarik: bw diganti nilai terkecil dari bf dan 2bw."], "9.6.3.3": [192, "Av,min/s balok: terbesar dari 0,062√f'c·bw/fyt dan 0,35bw/fyt."], "9.7.6.2.2": [202, "Spasi maksimum tulangan geser balok. Vs ≤ 0,33√f'c·bw·d: d/2 dan 600 mm. Vs lebih besar: d/4 dan 300 mm."], "10.6.1.1": [214, "Tulangan longitudinal kolom sekurang-kurangnya 0,01Ag dan tidak melebihi 0,08Ag."], "R10.6.1.1": [215, "Penjelasan: sebaiknya tidak lebih dari 4% bila tulangan disambung lewatan, karena jumlah tulangan menjadi dua kali lipat di daerah sambungan."], "10.6.2.2": [216, "Av,min kolom: terbesar dari 0,062√f'c·bw·s/fyt dan 0,35bw·s/fyt."], "10.7.3.1": [216, "Jumlah minimum batang: 4 dalam sengkang ikat segi empat atau lingkaran."], "10.7.6.5.2": [223, "Spasi maksimum tulangan geser kolom. Vs ≤ 0,33√f'c·bw·d: d/2 dan 600 mm. Vs lebih besar: d/4 dan 300 mm."], "18.4.2.1": [369, "Balok SRPMM: paling sedikit dua batang menerus di sisi atas dan bawah."], "18.4.2.4": [370, "Sengkang ujung balok SRPMM sepanjang 2h: terkecil dari d/4, 8db, 24ds, 300 mm."], "18.4.2.5": [370, "Balok SRPMM: spasi sengkang tidak lebih dari d/2 sepanjang bentang."], "18.4.3.3": [372, "Sengkang ujung kolom SRPMM sepanjang ℓo: terkecil dari 8db, 24ds, setengah dimensi terkecil kolom, 300 mm."], "18.6.2.1": [377, "Balok SRPMK: bw sekurangnya nilai terkecil dari 0,3h dan 250 mm."], "18.6.3.1": [378, "Balok SRPMK: minimal dua batang menerus atas dan bawah; As tidak kurang dari 9.6.1.2; rasio tulangan tidak melebihi 0,025, baik atas maupun bawah."], "18.6.4.4": [381, "Sengkang pengekang balok SRPMK: terkecil dari d/4, 6db, 150 mm."], "18.6.4.6": [381, "Balok SRPMK di luar daerah pengekangan: spasi tidak lebih dari d/2."], "18.7.2.1": [385, "Kolom SRPMK: dimensi terkecil tidak kurang dari 300 mm; rasio sisi tidak kurang dari 0,4."], "18.7.4.1": [386, "Kolom SRPMK: Ast tidak kurang dari 0,01Ag dan tidak lebih dari 0,06Ag."], "18.7.4.2": [386, "Kolom SRPMK dengan sengkang bundar: minimal 6 batang longitudinal."], "18.7.5.2": [387, "Kolom SRPMK: hx tidak melebihi 350 mm. Bila Pu > 0,3Ag·f'c atau f'c > 70 MPa, setiap batang harus ditumpu lateral dan hx tidak melebihi 200 mm (hlm. 387-388)."], "18.7.5.3": [389, "Spasi pengekang kolom SRPMK: terkecil dari ¼ dimensi terkecil, 6db, dan so = 100 + (350 − hx)/3, dengan 100 ≤ so ≤ 150 mm."], "18.7.5.4": [390, "Pengekang kolom SRPMK. Persegi, Ash/(s·bc): terbesar dari (a) 0,3(Ag/Ach−1)f'c/fyt, (b) 0,09f'c/fyt, dan (c) 0,2kf·kn·Pu/(fyt·Ach). Bundar, ρs: terbesar dari (d) 0,45(Ag/Ach−1)f'c/fyt, (e) 0,12f'c/fyt, dan (f) 0,35kf·Pu/(fyt·Ach). (c) dan (f) berlaku bila Pu > 0,3Ag·f'c atau f'c > 70 MPa."], "18.7.5.5": [390, "Kolom SRPMK di luar ℓo: spasi tidak melebihi 6db dan 150 mm."], "19.2.1.1": [433, "f'c minimum 17 MPa (umum) dan 21 MPa (rangka momen khusus)."], "20.2.2.4": [447, "Batas fy dan fyt untuk hitungan, Tabel 20.2.2.4a (halaman 447-449)."], "21.2.2": [471, "Penampang terkontrol tarik bila εt ≥ 0,005, sehingga ϕ = 0,90."], "22.2.2.4.3": [478, "β1 = 0,85 untuk 17 ≤ f'c ≤ 28; 0,85 − 0,05(f'c − 28)/7 untuk 28 < f'c < 55; 0,65 untuk f'c ≥ 55."], "22.5.1.2": [483, "Vu ≤ ϕ(Vc + 0,66√f'c·bw·d), sehingga Vs maksimum = 0,66√f'c·bw·d. CATATAN: PDF SNI mencetak 0,066. Program memakai 0,66 sesuai ACI 318M-14 yang diacu, karena 0,066 bertentangan dengan batas 0,33√f'c di Tabel 9.7.6.2.2."], "22.5.2.2": [483, "Penampang lingkaran: d = 0,8 diameter dan bw = diameter."], "24.3.2": [550, "Spasi maksimum untuk kontrol retak: terkecil dari 380(280/fs) − 2,5cc dan 300(280/fs). fs boleh diambil 2/3 fy (24.3.2.1)."], "24.4.3.2": [553, "Tulangan susut dan suhu. fy < 420: 0,0020Ag. fy ≥ 420: terbesar dari 0,0018·420/fy·Ag dan 0,0014Ag."], "24.4.3.3": [553, "Spasi tulangan susut dan suhu: tidak melebihi 5h dan 450 mm."], "25.2.1": [559, "Spasi bersih tulangan sejajar: terbesar dari 25 mm, db, dan (4/3)dagg."], "25.2.2": [559, "Tulangan sejajar dalam dua lapisan horizontal atau lebih: spasi bersih antar lapisan paling sedikit 25 mm."], "25.2.3": [560, "Spasi bersih tulangan longitudinal kolom: terbesar dari 40 mm, 1,5db, dan (4/3)dagg."], "25.7.2.1": [599, "Sengkang ikat: spasi terkecil dari 16db, 48ds, dan dimensi terkecil komponen."]};
+const PASAL = {"7.3.3.1": [121, "Pelat satu arah nonprategang: εt sekurang-kurangnya 0,004."], "7.6.1.1": [123, "As,min pelat satu arah. fy < 420: 0,0020Ag. fy ≥ 420: terbesar dari 0,0018·420/fy·Ag dan 0,0014Ag."], "7.7.2.3": [126, "Pelat satu arah: spasi maksimum tulangan ulir 3h dan 450 mm."], "7.7.3.1": [127, "Gaya tarik atau tekan pada tulangan di setiap penampang pelat harus disediakan pada tiap sisi penampang."], "7.7.3.8.2": [128, "Pelat satu arah: sedikitnya ¼ tulangan momen positif maksimum diteruskan sepanjang bawah pelat ke tumpuan, minimal 150 mm (selain tumpuan sederhana)."], "8.3.3.1": [136, "Pelat dua arah nonprategang: εt sekurang-kurangnya 0,004."], "8.6.1.1": [145, "As,min pelat dua arah, dekat muka tarik pada arah yang ditinjau. fy < 420: 0,0020Ag. fy ≥ 420: terbesar dari 0,0018·420/fy·Ag dan 0,0014Ag."], "8.7.2.2": [149, "Pelat dua arah solid: spasi maksimum 2h dan 450 mm pada penampang kritis; 3h dan 450 mm pada penampang lainnya."], "8.7.3.1": [150, "Sudut luar pelat dua arah yang ditumpu dinding tepi atau balok tepi dengan αf > 1,0: tulangan atas DAN bawah harus didesain untuk Mu sebesar momen positif maksimum panel."], "8.7.3.1.2": [150, "Tulangan sudut dipasang sejauh 1/5 bentang terpanjang dari sudut, pada tiap arah."], "8.7.4.1.1": [151, "Tepi diskontinu pelat dua arah: tulangan momen positif diteruskan ke tepi dan tertanam minimal 150 mm; tulangan momen negatif diangkur ke balok tepi, kolom, atau dinding."], "8.7.4.1.3": [151, "Pelat dua arah tanpa balok: panjang tulangan atas dan bawah minimal sesuai Gambar 8.7.4.1.3a (hlm. 152). Penjelasan: bila ℓn/h < 15, pertimbangkan tulangan atas menerus."], "8.7.4.2.1": [153, "Pelat tanpa balok: semua tulangan bawah lajur kolom harus menerus atau disambung penuh."], "9.3.3.1": [181, "Balok nonprategang dengan Pu < 0,10f'c·Ag: εt sekurang-kurangnya 0,004."], "9.6.1.2": [189, "As,min balok: terbesar dari 0,25√f'c/fy·bw·d dan 1,4/fy·bw·d. Balok statis tertentu dengan sayap tertarik: bw diganti nilai terkecil dari bf dan 2bw."], "9.6.3.3": [192, "Av,min/s balok: terbesar dari 0,062√f'c·bw/fyt dan 0,35bw/fyt."], "9.7.6.2.2": [202, "Spasi maksimum tulangan geser balok. Vs ≤ 0,33√f'c·bw·d: d/2 dan 600 mm. Vs lebih besar: d/4 dan 300 mm."], "10.6.1.1": [214, "Tulangan longitudinal kolom sekurang-kurangnya 0,01Ag dan tidak melebihi 0,08Ag."], "R10.6.1.1": [215, "Penjelasan: sebaiknya tidak lebih dari 4% bila tulangan disambung lewatan, karena jumlah tulangan menjadi dua kali lipat di daerah sambungan."], "10.6.2.2": [216, "Av,min kolom: terbesar dari 0,062√f'c·bw·s/fyt dan 0,35bw·s/fyt."], "10.7.3.1": [216, "Jumlah minimum batang: 4 dalam sengkang ikat segi empat atau lingkaran."], "10.7.6.2": [221, "Kolom: sengkang paling bawah dan paling atas dipasang tidak lebih dari setengah spasi sengkang dari muka pondasi, pelat, atau tulangan horizontal terbawah komponen di atasnya."], "10.7.6.5.2": [223, "Spasi maksimum tulangan geser kolom. Vs ≤ 0,33√f'c·bw·d: d/2 dan 600 mm. Vs lebih besar: d/4 dan 300 mm."], "18.4.2.1": [369, "Balok SRPMM: paling sedikit dua batang menerus di sisi atas dan bawah."], "18.4.2.4": [370, "Sengkang ujung balok SRPMM sepanjang 2h dari muka tumpuan: terkecil dari d/4, 8db, 24ds, 300 mm. Sengkang pertama tidak lebih dari 50 mm dari muka tumpuan."], "18.4.2.5": [370, "Balok SRPMM: spasi sengkang tidak lebih dari d/2 sepanjang bentang."], "18.4.3.3": [372, "Sengkang ujung kolom SRPMM sepanjang ℓo: terkecil dari 8db, 24ds, setengah dimensi terkecil kolom, 300 mm. ℓo: terbesar dari ℓu/6, dimensi terbesar penampang, dan 450 mm."], "18.4.3.4": [372, "Kolom SRPMM: sengkang pertama tidak lebih dari so/2 dari muka joint."], "18.6.2.1": [377, "Balok SRPMK: bentang bersih ℓn minimal 4d; bw sekurangnya nilai terkecil dari 0,3h dan 250 mm."], "18.6.3.1": [378, "Balok SRPMK: minimal dua batang menerus atas dan bawah; As tidak kurang dari 9.6.1.2; rasio tulangan tidak melebihi 0,025, baik atas maupun bawah."], "18.6.3.2": [379, "Balok SRPMK: di muka joint Mn positif ≥ ½ Mn negatif; di setiap penampang Mn positif dan negatif ≥ ¼ Mn maksimum di muka kedua joint."], "18.6.3.3": [379, "Sambungan lewatan balok SRPMK: tidak boleh di dalam joint, dalam jarak 2h dari muka joint, atau 2h dari penampang leleh. Sengkang sepanjang sambungan: spasi terkecil dari d/4 dan 100 mm."], "18.6.4.1": [380, "Balok SRPMK: sengkang pengekang sepanjang 2h dari muka kolom di kedua ujung, dan 2h di kedua sisi penampang yang mungkin leleh."], "18.6.4.4": [381, "Sengkang pengekang balok SRPMK: terkecil dari d/4, 6db, 150 mm. Sengkang pertama tidak lebih dari 50 mm dari muka kolom."], "18.6.4.6": [381, "Balok SRPMK di luar daerah pengekangan: spasi tidak lebih dari d/2."], "18.7.2.1": [385, "Kolom SRPMK: dimensi terkecil tidak kurang dari 300 mm; rasio sisi tidak kurang dari 0,4."], "18.7.4.1": [386, "Kolom SRPMK: Ast tidak kurang dari 0,01Ag dan tidak lebih dari 0,06Ag."], "18.7.4.2": [386, "Kolom SRPMK dengan sengkang bundar: minimal 6 batang longitudinal."], "18.7.4.3": [386, "Kolom SRPMK: sambungan lewatan hanya di daerah tengah tinggi kolom, sebagai sambungan tarik, dan dilingkupi sengkang sesuai 18.7.5.2 dan 18.7.5.3."], "18.7.5.1": [386, "Pengekang kolom SRPMK sepanjang ℓo dari tiap muka joint: terbesar dari tinggi penampang kolom, ℓu/6, dan 450 mm (386-387)."], "18.7.5.2": [387, "Kolom SRPMK: hx tidak melebihi 350 mm. Bila Pu > 0,3Ag·f'c atau f'c > 70 MPa, setiap batang harus ditumpu lateral dan hx tidak melebihi 200 mm (hlm. 387-388)."], "18.7.5.3": [389, "Spasi pengekang kolom SRPMK: terkecil dari ¼ dimensi terkecil, 6db, dan so = 100 + (350 − hx)/3, dengan 100 ≤ so ≤ 150 mm."], "18.7.5.4": [390, "Pengekang kolom SRPMK. Persegi, Ash/(s·bc): terbesar dari (a) 0,3(Ag/Ach−1)f'c/fyt, (b) 0,09f'c/fyt, dan (c) 0,2kf·kn·Pu/(fyt·Ach). Bundar, ρs: terbesar dari (d) 0,45(Ag/Ach−1)f'c/fyt, (e) 0,12f'c/fyt, dan (f) 0,35kf·Pu/(fyt·Ach). (c) dan (f) berlaku bila Pu > 0,3Ag·f'c atau f'c > 70 MPa."], "18.7.5.5": [390, "Kolom SRPMK di luar ℓo: spasi tidak melebihi 6db dan 150 mm."], "19.2.1.1": [433, "f'c minimum 17 MPa (umum) dan 21 MPa (rangka momen khusus)."], "20.2.2.4": [447, "Batas fy dan fyt untuk hitungan, Tabel 20.2.2.4a (halaman 447-449)."], "21.2.2": [471, "Penampang terkontrol tarik bila εt ≥ 0,005, sehingga ϕ = 0,90."], "22.2.2.4.3": [478, "β1 = 0,85 untuk 17 ≤ f'c ≤ 28; 0,85 − 0,05(f'c − 28)/7 untuk 28 < f'c < 55; 0,65 untuk f'c ≥ 55."], "22.5.1.2": [483, "Vu ≤ ϕ(Vc + 0,66√f'c·bw·d), sehingga Vs maksimum = 0,66√f'c·bw·d. CATATAN: PDF SNI mencetak 0,066. Program memakai 0,66 sesuai ACI 318M-14 yang diacu, karena 0,066 bertentangan dengan batas 0,33√f'c di Tabel 9.7.6.2.2."], "22.5.2.2": [483, "Penampang lingkaran: d = 0,8 diameter dan bw = diameter."], "24.3.2": [550, "Spasi maksimum untuk kontrol retak: terkecil dari 380(280/fs) − 2,5cc dan 300(280/fs). fs boleh diambil 2/3 fy (24.3.2.1)."], "24.4.3.2": [553, "Tulangan susut dan suhu. fy < 420: 0,0020Ag. fy ≥ 420: terbesar dari 0,0018·420/fy·Ag dan 0,0014Ag."], "24.4.3.3": [553, "Spasi tulangan susut dan suhu: tidak melebihi 5h dan 450 mm."], "25.2.1": [559, "Spasi bersih tulangan sejajar: terbesar dari 25 mm, db, dan (4/3)dagg."], "25.2.2": [559, "Tulangan sejajar dalam dua lapisan horizontal atau lebih: spasi bersih antar lapisan paling sedikit 25 mm."], "25.2.3": [560, "Spasi bersih tulangan longitudinal kolom: terbesar dari 40 mm, 1,5db, dan (4/3)dagg."], "25.7.2.1": [599, "Sengkang ikat: spasi terkecil dari 16db, 48ds, dan dimensi terkecil komponen."]};
 const PANDUAN_LAPIS = "KAPAN PELAT 1 LAPIS, KAPAN 2 LAPIS\n(1 lapis = satu jaring dua arah di satu muka; 2 lapis = jaring atas dan jaring bawah)\n\nSNI 2847:2019 tidak menetapkan batas tebal untuk pelat dua lapis. Penentunya adalah muka mana yang tertarik.\n\nBOLEH 1 LAPIS, bila semua terpenuhi:\n• Hanya satu muka yang tertarik pada semua kombinasi beban: lapangan (jaring bawah) atau kantilever (jaring atas).\n• As perlu tidak melebihi As maksimum, sehingga tidak butuh tulangan tekan.\n• Bukan daerah tumpuan menerus, tepi monolit, atau sudut luar.\n\nHARUS 2 LAPIS, bila salah satu terjadi:\n• Momen dapat berbalik arah, sehingga kedua muka tertarik (7.7.3.1, 7.6.1.1, 8.6.1.1).\n• Tumpuan menerus: atas untuk momen negatif, bawah terusan dari lapangan (7.7.3.8.2 pelat satu arah; 8.7.4.1.3 dan 8.7.4.2.1 pelat tanpa balok).\n• Tepi yang menyatu dengan balok atau dinding (8.7.4.1.1 pelat dua arah).\n• Sudut luar pelat dua arah di atas dinding atau balok tepi kaku (8.7.3.1).\n• Lajur kolom pelat tanpa balok pada SRPMM: ≥ ¼ tulangan atas tumpuan menerus sepanjang bentang, juga di lapangan (18.4.5.4).\n• As perlu melebihi As maksimum dan tebal tidak bisa ditambah.\n\nDISARANKAN 2 LAPIS (praktik, bukan kewajiban pasal pelat):\n• Tebal lebih dari 250 mm. Angka ini batas untuk dinding (11.7.2.3), dipakai sebagai analogi.\n• Pelat dua arah tanpa balok dengan ℓn/h < 15, pelat transfer, podium, rakit (R8.7.4.1.3).";
 const DAERAH = ["Lapangan", "Tumpuan menerus", "Tumpuan tepi monolit", "Sudut luar", "Kantilever"];
 const SISTEM = ["Biasa (SRPMB)", "Menengah (SRPMM)", "Khusus (SRPMK)"];
@@ -165,9 +166,35 @@ function barisGeser(r, label, bw, fc, fyt, kaki, ds, sPakai, pasalMin) {
   return av / mn;
 }
 
+/** Letak sengkang dari muka tumpuan: spasi s1 sepanjang zona di kedua ujung, sisanya ≤ s2. */
+function letakSengkang(panjang, zona, s1, s2, awal) {
+  const n1 = max(0, ceil((zona - awal) / s1 - 1e-9)), tepi = awal + n1 * s1, sisa = panjang - 2 * tepi;
+  if (sisa <= 0) {      // kedua zona bertemu: rapat sepanjang bentang
+    const n = max(1, ceil((panjang - 2 * awal) / s1 - 1e-9));
+    const x = Array.from({ length: n + 1 }, (_, i) => awal + (panjang - 2 * awal) * i / n);
+    return { panjang, zona, penuh: true, ujung: n + 1, tengah: 0, s_tengah: (panjang - 2 * awal) / n, x };
+  }
+  const n2 = ceil(sisa / s2 - 1e-9), kiri = Array.from({ length: n1 + 1 }, (_, i) => awal + i * s1);
+  const x = [...kiri, ...Array.from({ length: n2 - 1 }, (_, i) => tepi + sisa * (i + 1) / n2), ...kiri.map(v => panjang - v).reverse()];
+  return { panjang, zona, penuh: false, ujung: n1 + 1, tengah: n2 - 1, s_tengah: sisa / n2, x };
+}
+function cekPanjang(v, nama) {
+  if (v && !(v >= 500 && v <= 50000))
+    throw new RangeError(`${nama} harus antara 500 dan 50.000 mm, atau 0 bila tanpa potongan memanjang.`);
+}
+function barisLetak(r, p, s1) {
+  let ket = `merata @${f(p.s_tengah)}`;
+  if (p.penuh) {
+    ket = `${p.ujung} @${f(p.s_tengah)} sepanjang bentang`;
+    r.catatan.push(`Daerah rapat dari kedua ujung bertemu: pasang s ≤ ${s1} mm sepanjang bentang.`);
+  } else if (p.zona) ket = `ujung 2 × ${p.ujung} @${s1}; tengah ${p.tengah} @${f(p.s_tengah)}`;
+  r.tambah("► Jumlah sengkang", `${p.x.length} buah`, ket);
+}
+
 // ---------------------------------------------------------------- BALOK
 function hitungBalok({ b, h, fc, fy, fyt = 420, selimut = 40, db = 19, ds = 10, kaki = 2, lapis = 1, dagg = 20,
-                       bf = 0, sistem = 2, nama = "Balok" }) {
+                       bf = 0, sistem = 2, nama = "Balok", ln = 0 }) {
+  cekPanjang(ln, "ln");
   positif({ b, h, fc, fy, fyt, selimut, db, ds, kaki, dagg });
   if (lapis !== 1 && lapis !== 2) throw new RangeError("Jumlah lapis tulangan harus 1 atau 2.");
   if (bf && bf < b) throw new RangeError("bf tidak boleh lebih kecil dari b.");
@@ -228,8 +255,25 @@ function hitungBalok({ b, h, fc, fy, fyt = 420, selimut = 40, db = 19, ds = 10, 
     r.tambah("► s maks sengkang", `${s2} mm`, ket, ps);
     r.sengkang = `${kaki}D${f(ds)}-${s2}`;
   }
+  let panjang = null;
+  if (ln) {
+    const zona = sistem ? 2 * h : 0;
+    if (sistem) {
+      r.tambah("► Daerah sengkang rapat (2h)", `${f(zona)} mm`, `2 × ${f(h)}, dari muka kolom di kedua ujung`,
+        sistem === 2 ? "18.6.4.1" : "18.4.2.4");
+      r.tambah("Sengkang pertama", "≤ 50 mm", "dari muka kolom", ps);
+    }
+    panjang = letakSengkang(ln, zona, sistem ? s1 : s2, s2, 50);
+    barisLetak(r, panjang, s1);
+    if (sistem === 2) {
+      r.tambah("Sambungan lewatan", `s ≤ ${bulatSpasi(min(d / 4, 100, sAv))} mm`,
+        "hanya di luar 2h dari muka kolom; min(d/4; 100)", "18.6.3.3");
+      r.tambah("Momen positif di muka kolom", "Mn+ ≥ ½ Mn−", "di penampang lain ≥ ¼ Mn maksimum", "18.6.3.2");
+      if (ln < 4 * d) r.catatan.push(`ℓn = ${f(ln)} mm kurang dari 4d = ${f(4 * d)} mm (18.6.2.1).`);
+    }
+  }
   r.gambar = { jenis: "balok", b, h, selimut, db, ds, kaki, lapis, muat, nmin, nmaks: nmax,
-    natas: sistem === 2 ? nmin : 2, sengkang: r.sengkang };
+    natas: sistem === 2 ? nmin : 2, sengkang: r.sengkang, s1: sistem ? s1 : s2, s2, sistem, panjang };
   cekBahan(r, fc, fy, sistem, fyt);
   if (sistem === 2 && b < min(0.3 * h, 250)) r.catatan.push(`b kurang dari ${f(min(0.3 * h, 250))} mm (18.6.2.1).`);
   if (h > 900) r.catatan.push("h > 900 mm: perlu tulangan samping (9.7.2.3).");
@@ -240,7 +284,8 @@ function hitungBalok({ b, h, fc, fy, fyt = 420, selimut = 40, db = 19, ds = 10, 
 
 // ---------------------------------------------------------------- KOLOM
 function hitungKolom({ b, h = 0, fc = 30, fy = 420, fyt = 420, selimut = 40, db = 19, ds = 10, kaki_b = 2, kaki_h = 2,
-                       hx = 350, nl = 8, pu = 0, dagg = 20, bulat = false, sistem = 2, nama = "Kolom" }) {
+                       hx = 350, nl = 8, pu = 0, dagg = 20, bulat = false, sistem = 2, nama = "Kolom", lu = 0 }) {
+  cekPanjang(lu, "lu");
   if (bulat) h = b;
   positif({ b, h, fc, fy, fyt, selimut, db, ds, kaki_b, kaki_h, hx, dagg });
   if (pu < 0) throw new RangeError("Pu diisi sebagai gaya tekan (positif) atau 0.");
@@ -281,8 +326,8 @@ function hitungKolom({ b, h = 0, fc = 30, fy = 420, fyt = 420, selimut = 40, db 
     [sUjung, ket, ps] = [min(kecil / 4, 6 * db, so), `min(dim/4; 6db; so = ${f(so)})`, "18.7.5.3"];
     [sTengah, ket2, ps2] = [min(6 * db, 150, sIkat), "min(6db; 150)", "18.7.5.5"];
   } else if (sistem === 1) {
-    [sUjung, ket, ps] = [min(8 * db, 24 * ds, kecil / 2, 300), "min(8db; 24ds; dim/2; 300)", "18.4.3.3"];
     [sTengah, ket2, ps2] = [min(sIkat, sGeser), "min(16db; 48ds; dim; d/2; 600)", "25.7.2.1; 10.7.6.5.2"];
+    [sUjung, ket, ps] = [min(8 * db, 24 * ds, kecil / 2, 300, sTengah), "min(8db; 24ds; dim/2; 300; s tengah)", "18.4.3.3"];
   } else {
     sUjung = sTengah = min(sIkat, sGeser);
     ket = ket2 = "min(16db; 48ds; dim; d/2; 600)";
@@ -295,6 +340,7 @@ function hitungKolom({ b, h = 0, fc = 30, fy = 420, fyt = 420, selimut = 40, db 
           barisGeser(r, " (kaki ∥ b)", h, fc, fyt, kaki_b, ds, sb, "10.6.2.2"));
   sUjung = min(sUjung, sAv); sTengah = min(sTengah, sAv);
 
+  let kekang;      // rasio pengekang perlu: ρs (bundar) atau Ash/(s·bc)
   if (sistem === 2) {
     const fyk = min(fyt, 700), aksialTinggi = pu * 1000 > 0.3 * ag * fc || fc > 70, kf = max(1, fc / 175 + 0.6);
     const isi = suku => "maks[" + suku.map(x => f(x, 5)).join("; ") + "]";
@@ -302,7 +348,7 @@ function hitungKolom({ b, h = 0, fc = 30, fy = 420, fyt = 420, selimut = 40, db 
     if (bulat) {
       const suku = [0.45 * (ag / ach - 1) * fc / fyk, 0.12 * fc / fyk];
       if (aksialTinggi) suku.push(0.35 * kf * pu * 1000 / (fyk * ach));
-      const rs = max(...suku);
+      const rs = kekang = max(...suku);
       sKekang = 4 * luas(ds) / (rs * bc);
       r.tambah("ρs pengekang minimum", f(rs, 5), isi(suku), "18.7.5.4");
     } else {
@@ -311,7 +357,7 @@ function hitungKolom({ b, h = 0, fc = 30, fy = 420, fyt = 420, selimut = 40, db 
         if (nl <= 2) throw new RangeError("nl (batang ditumpu lateral) harus lebih dari 2.");
         suku.push(0.2 * kf * nl / (nl - 2) * pu * 1000 / (fyk * ach));
       }
-      const ras = max(...suku);
+      const ras = kekang = max(...suku);
       r.tambah("Ash/(s·bc) minimum", f(ras, 5), isi(suku), "18.7.5.4");
       r.tambah("Ash/s minimum (kaki ∥ h)", `${f(ras * bc, 3)} mm²/mm`, `${f(ras, 5)} × bc ${f(bc)}`, "18.7.5.4");
       r.tambah("Ash/s minimum (kaki ∥ b)", `${f(ras * hc, 3)} mm²/mm`, `${f(ras, 5)} × bc ${f(hc)}`, "18.7.5.4");
@@ -329,6 +375,11 @@ function hitungKolom({ b, h = 0, fc = 30, fy = 420, fyt = 420, selimut = 40, db 
     }
   }
   const s1 = bulatSpasi(sUjung), s2 = bulatSpasi(sTengah);
+  if (sistem === 2 && bulat) r.tambah("► ρs perlu / terpasang", `${f(kekang, 5)} / ${f(4 * luas(ds) / (bc * s1), 5)}`,
+    `terpasang 4 × ${f(luas(ds), 1)}/(${f(bc)} × ${s1})`, "18.7.5.4");
+  else if (sistem === 2) for (const [arah, kaki, lebar] of [["h", kaki_h, bc], ["b", kaki_b, hc]])
+    r.tambah(`► Ash perlu / terpasang (kaki ∥ ${arah})`, `${f(kekang * s1 * lebar)} / ${f(kaki * luas(ds))} mm²`,
+      `perlu ${f(kekang, 5)} × ${s1} × ${f(lebar)}; terpasang ${kaki}D${f(ds)}`, "18.7.5.4");
   if (sistem) {
     r.tambah("► s maks ujung (ℓo)", `${s1} mm`, ket + (sistem === 2 ? " dan Ash" : ""), ps);
     r.tambah("► s maks tengah", `${s2} mm`, ket2, ps2);
@@ -337,7 +388,18 @@ function hitungKolom({ b, h = 0, fc = 30, fy = 420, fyt = 420, selimut = 40, db 
     r.tambah("► s maks sengkang", `${s1} mm`, ket, ps);
     r.sengkang = `D${f(ds)}-${s1}`;
   }
-  r.gambar = { jenis: "kolom", b, h, selimut, db, ds, bulat, muat, nb, nh, kaki_b, kaki_h, nmin, nmaks: nmax, sengkang: r.sengkang };
+  let panjang = null;
+  if (lu) {
+    const zona = sistem ? max(b, h, lu / 6, 450) : 0;
+    if (sistem) r.tambah("► Panjang daerah rapat ℓo", `${f(zona)} mm`, `maks(${f(max(b, h))}; ${f(lu)}/6; 450), di kedua ujung`,
+      sistem === 2 ? "18.7.5.1" : "18.4.3.3");
+    r.tambah("Sengkang pertama", `≤ ${f(s1 / 2, 1)} mm`, "s ujung/2, dari muka joint", sistem === 1 ? "18.4.3.4" : "10.7.6.2");
+    panjang = letakSengkang(lu, zona, s1, s2, min(50, s1 / 2));
+    barisLetak(r, panjang, s1);
+    if (sistem === 2) r.tambah("Sambungan lewatan", `s ≤ ${min(sb, s2)} mm`, "hanya di daerah tengah tinggi kolom", "18.7.4.3; 18.7.5.3");
+  }
+  r.gambar = { jenis: "kolom", b, h, selimut, db, ds, bulat, muat, nb, nh, kaki_b, kaki_h, nmin, nmaks: nmax, sengkang: r.sengkang,
+    s1, s2, sistem, panjang };
   cekBahan(r, fc, fy, sistem, fyt);
   r.catatan.push("Spasi sengkang adalah batas detailing; kebutuhan dari Vu harus dihitung terpisah.");
   return r;
@@ -499,6 +561,54 @@ function susun(g, maks = false) {
   r.label.push(`Sengkang ${g.sengkang}`);
   return r;
 }
+/** Potongan memanjang (piksel), memakai tulangan minimum. Balok mendatar, kolom tegak. Lihat gambar.py. */
+function susunPanjang(g, lebar, tinggi = 360) {
+  const p = g.panjang, balok = g.jenis === "balok", L = p.panjang, zona = p.zona, c = g.selimut;
+  const r = { tinggi: 0, kotak: [], garis: [], ukur: [], teks: [], label: [] };
+  const tumpu = 26, pj = (balok ? lebar : tinggi) - 2 * tumpu - 16, k = pj / L, dim = balok ? g.h : g.b;
+  const tb = min(100, max(56, dim * k)), kt = tb / dim, awal = tumpu + 8, sisi = balok ? 42 : (lebar - tb) / 2 - 20;
+  const garis = (jenis, u1, v1, u2, v2) => r.garis.push(balok ? [jenis, u1, v1, u2, v2] : [jenis, v1, u1, v2, u2]);
+  const kotak = (u, v, pu, pv) => r.kotak.push(balok ? [u, v, pu, pv] : [v, u, pv, pu]);
+
+  for (const u of [8, awal + pj]) kotak(u, sisi - 16, tumpu, tb + 32);
+  kotak(awal, sisi, pj, tb);
+  for (const x of p.x) garis("sengkang", awal + x * k, sisi + c * kt, awal + x * k, sisi + tb - c * kt);
+  const batang = susun(g).batang.map(t => t[balok ? 1 : 0]).sort((a, b) => a - b);
+  batang.forEach((v, i) => { if (i === 0 || v - batang[i - 1] > 1) garis("baja", 8, sisi + v * kt, awal + pj + tumpu, sisi + v * kt); });
+
+  const ruas = zona && !p.penuh ? [[0, zona, g.s1], [zona, L - zona, g.s2], [L - zona, L, g.s1]] : [[0, L, g.s1]];
+  ruas.forEach(([a, b, spasi], i) => {
+    const u1 = awal + a * k, u2 = awal + b * k, isi = `D${f(g.ds)}-${spasi}`, sambung = g.sistem === 2 && i === 1;
+    if (balok) {
+      const y = sisi + tb + 30;
+      r.ukur.push([u1, y, u2, y]);
+      r.teks.push([(u1 + u2) / 2, y + 11, f(b - a), "tengah"], [(u1 + u2) / 2, y + 27, isi, "tengah"]);
+      if (sambung) {
+        r.ukur.push([u1, 26, u2, 26]);
+        r.teks.push([(u1 + u2) / 2, 14, "Sambungan lewatan di sini", "tengah"]);
+      }
+    } else {
+      const x = sisi + tb + 28, baris = [f(b - a), isi, ...(sambung ? ["Sambungan", "di sini"] : [])];
+      r.ukur.push([x, u1, x, u2]);
+      baris.forEach((t, j) => r.teks.push([x + 8, (u1 + u2) / 2 + (j - (baris.length - 1) / 2) * 16, t, "kiri"]));
+    }
+  });
+  if (balok) {
+    const y = sisi + tb + 72;
+    r.ukur.push([awal, y, awal + pj, y]);
+    r.teks.push([lebar / 2, y + 11, `ℓn = ${f(L)}`, "tengah"]);
+    r.tinggi = y + 22;
+  } else {
+    const x = sisi - 24;
+    r.ukur.push([x, awal, x, awal + pj]);
+    r.teks.push([x - 6, tinggi / 2, `ℓu = ${f(L)}`, "kanan"]);
+    r.tinggi = tinggi;
+  }
+  const D = `D${g6(g.db)}`;
+  r.label.push(balok ? `Atas ${g.natas}${D}, bawah ${g.nmin}${D}` + (g.sistem ? " menerus" : "") : `Tulangan utama ${g.nmin}${D}`);
+  r.label.push(`Sengkang ${balok ? g.kaki : ""}D${f(g.ds)}: ${p.x.length} buah`, "Tebal komponen tidak berskala");
+  return r;
+}
 </script>
 <script>
 {
@@ -510,13 +620,14 @@ const MEDAN = {
     ["fc", "f'c (MPa)", 30], ["fy", "fy longitudinal (MPa)", 420], ["fyt", "fyt sengkang (MPa)", 420],
     ["selimut", "Selimut bersih (mm)", 40], ["db", "D longitudinal (mm)", 19], ["ds", "D sengkang (mm)", 10],
     ["kaki", "Jumlah kaki sengkang", 2], ["lapis", "Lapis tulangan (1/2)", 1], ["dagg", "Agregat maks. (mm)", 20],
-    ["bf", "bf sayap tertarik* (mm)", 0]],
+    ["bf", "bf sayap tertarik* (mm)", 0], ["ln", "Bentang bersih ℓn (mm)", 6000]],
   Kolom: [["sistem", "Sistem rangka", 2, SISTEM], ["bentuk", "Bentuk", 0, ["Persegi", "Bundar"]], ["nama", "Nama", "K1"],
     ["b", "Lebar b / diameter (mm)", 500], ["h", "Tinggi h (mm)", 500], ["fc", "f'c (MPa)", 30],
     ["fy", "fy longitudinal (MPa)", 420], ["fyt", "fyt sengkang (MPa)", 420], ["selimut", "Selimut bersih (mm)", 40],
     ["db", "D longitudinal (mm)", 22], ["ds", "D sengkang (mm)", 13], ["kaki_b", "Kaki sengkang ∥ b", 4],
     ["kaki_h", "Kaki sengkang ∥ h", 4], ["hx", "hx (mm)", 200], ["nl", "Batang ditumpu lateral nl", 12],
-    ["pu", "Pu tekan (kN)", 0], ["dagg", "Agregat maks. (mm)", 20]],
+    ["pu", "Pu tekan (kN)", 0], ["dagg", "Agregat maks. (mm)", 20],
+    ["lu", "Tinggi bersih ℓu (mm)", 3500]],
   Pelat: [["tipe", "Tipe", 1, ["Satu arah", "Dua arah", "Dua arah tanpa balok"]], ["daerah", "Daerah ditinjau", 0, DAERAH],
     ["bolak", "Momen berbalik arah", 0, ["Tidak", "Ya"]], ["nama", "Nama", "S1"], ["h", "Tebal (mm)", 120],
     ["fc", "f'c (MPa)", 30], ["fy", "fy (MPa)", 420], ["selimut", "Selimut bersih (mm)", 20], ["db", "D tulangan (mm)", 10]],
@@ -540,7 +651,7 @@ try {      // penyimpanan browser bisa dimatikan, atau isinya dari versi lain
       const v = s.isian?.[j]?.[k];
       if (typeof v === "string" && (!opsi || opsi[v])) data.isian[j][k] = v;
     }
-    data.daftar = (s.daftar || []).filter(d => { try { proses(d.jenis, d.isian); return true; } catch { return false; } });
+    data.daftar = (s.daftar || []).filter(d => MEDAN[d?.jenis]).map(d => ({ ...d, isian: { ...awal(d.jenis), ...d.isian } })).filter(d => { try { proses(d.jenis, d.isian); return true; } catch { return false; } });
   }
 } catch { /* mulai dengan nilai awal */ }
 const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(data)); } catch { /* tidak tersimpan */ } };
@@ -584,6 +695,18 @@ function svg(g, s) {
        <text transform="translate(${x0 - 16} ${ym}) rotate(-90)" text-anchor="middle">${g6(g.h)}</text>`) + "</svg>";
 }
 
+const PANAH = '<defs><marker id="pn2" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 8 4 0 7z" fill="var(--redup)"/></marker></defs>';
+function svgPanjang(g) {
+  const W = g.jenis === "balok" && innerWidth > 620 ? 860 : 340, s = susunPanjang(g, W), n = v => v.toFixed(1);
+  const rata = { tengah: "middle", kiri: "start", kanan: "end" };
+  return `<figure class="panjang"><b>Potongan memanjang (tulangan minimum)</b><svg viewBox="0 0 ${W} ${n(s.tinggi)}" style="max-width:${W}px" role="img" aria-label="Potongan memanjang, ${esc(s.label.join(", "))}">${PANAH}`
+    + s.kotak.map(([x, y, w, h]) => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="var(--beton)" stroke="var(--redup)"/>`).join("")
+    + s.garis.map(([j, a, b, c, d]) => `<line x1="${n(a)}" y1="${n(b)}" x2="${n(c)}" y2="${n(d)}" stroke="var(--${j})" stroke-width="${j === "baja" ? 3 : 1.5}"/>`).join("")
+    + s.ukur.map(([a, b, c, d]) => `<line x1="${n(a)}" y1="${n(b)}" x2="${n(c)}" y2="${n(d)}" stroke="var(--redup)" marker-start="url(#pn2)" marker-end="url(#pn2)"/>`).join("")
+    + s.teks.map(([x, y, isi, r]) => `<text x="${n(x)}" y="${n(y + 4.5)}" text-anchor="${rata[r]}">${esc(isi)}</text>`).join("")
+    + `</svg><figcaption>${s.label.map(esc).join("<br>")}</figcaption></figure>`;
+}
+
 function tampil() {
   const isian = data.isian[data.jenis];
   let r;
@@ -604,7 +727,7 @@ function tampil() {
     const s = susun(r.gambar, i === 1);
     return `<figure><b>${t}</b>${svg(r.gambar, s)}<figcaption>${s.label.map(esc).join("<br>")}`
       + s.catatan.map(c => `<br><span class="awas">${esc(c)}</span>`).join("") + "</figcaption></figure>";
-  }).join("");
+  }).join("") + (r.gambar.panjang ? svgPanjang(r.gambar) : "");
   $("catatan").innerHTML = r.catatan.map(c => `<li>${esc(c)}</li>`).join("");
   const id = p => "p-" + p.replaceAll(".", "-");
   $("baris").innerHTML = r.baris.map(b => `<tr${b.uraian[0] === "►" ? ' class="utama"' : ""}><td>${esc(b.uraian.replace("► ", ""))}</td><td>${esc(b.nilai)}</td><td>${esc(b.rumus)}</td><td>`

@@ -16,7 +16,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 import sni2847 as sni
-from gambar import susun
+from gambar import susun, susun_panjang
 
 SUMBER = (Path(__file__).parent / "index.html").read_text(encoding="utf-8")
 
@@ -46,11 +46,11 @@ def kasus():
         h = p([100, 250, 300, 400, 500, 555, 700, 950, 1500])
         if i % 3 == 0:
             yield "balok", dict(b=b, h=h, kaki=p([2, 3, 4, 6]), lapis=p([1, 1, 2, 3]), bf=p([0, 0, 450, 1000]),
-                                **umum, **rangka)
+                                ln=p([0, 100, 700, 2000, 6000, 7350]), **umum, **rangka)
         elif i % 3 == 1:
             yield "kolom", dict(b=b, h=h, kaki_b=p([2, 3, 4, 5]), kaki_h=p([2, 3, 4, 6]), hx=p([150, 200, 300, 400]),
                                 nl=p([2, 8, 12]), pu=p([-1, 0, 0, 1000, 4000, 9000]), bulat=p([False, False, True]),
-                                **umum, **rangka)
+                                lu=p([0, 600, 2400, 3500, 4555]), **umum, **rangka)
         else:
             yield "pelat", dict(h=p([0, 60, 100, 120, 125, 150, 200, 250, 300, 600]), daerah=p([0, 1, 2, 3, 4]),
                                 dua_arah=p([False, True]), tanpa_balok=p([False, True]),
@@ -62,14 +62,16 @@ def hitung(jenis, arg):
         r = getattr(sni, "hitung_" + jenis)(**arg)
     except ValueError as e:
         return str(e)
-    return {**asdict(r), "susun": [susun(r.gambar), susun(r.gambar, True)]}
+    return {**asdict(r), "susun": [susun(r.gambar), susun(r.gambar, True)],
+            "memanjang": [susun_panjang(r.gambar, w) for w in (340, 860)] if r.gambar.get("panjang") else []}
 
 
 JALANKAN = """
 document.title = "";
 const FUNGSI = { balok: hitungBalok, kolom: hitungKolom, pelat: hitungPelat };
 const hasil = KASUS.map(([jenis, arg]) => {
-  try { const r = FUNGSI[jenis](arg); return { ...r, susun: [susun(r.gambar), susun(r.gambar, true)] }; }
+  try { const r = FUNGSI[jenis](arg); return { ...r, susun: [susun(r.gambar), susun(r.gambar, true)],
+    memanjang: r.gambar.panjang ? [340, 860].map(w => susunPanjang(r.gambar, w)) : [] }; }
   catch (e) { return e instanceof RangeError ? e.message : "GALAT " + e.stack; }
 });
 document.getElementById("keluar").textContent = JSON.stringify(hasil);

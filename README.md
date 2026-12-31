@@ -11,6 +11,8 @@ Aplikasi desktop dan halaman web untuk menghitung **tulangan minimum dan maksimu
 - **Pelat satu arah dan dua arah:** As min/maks, spasi, dan penentuan tulangan 1 lapis atau 2 lapis
 - Sistem rangka SRPMB, SRPMM, dan SRPMK
 - Gambar penampang berskala untuk susunan minimum dan maksimum
+- Potongan memanjang balok dan kolom: daerah sengkang rapat (2h dan ℓo), jumlah sengkang, dan daerah sambungan lewatan
+- Ash perlu dibanding Ash terpasang untuk kolom SRPMK
 - Daftar banyak penampang yang dapat disimpan ke CSV
 
 | Kolom | Pelat |
@@ -51,12 +53,20 @@ Satuan: mm, mm², MPa; Pu dalam kN.
 | Kolom | 10.6.1.1 (1% Ag) | 10.6.1.1 (8% Ag); SRPMK 18.7.4.1 (6% Ag) |
 | Pelat | 7.6.1.1, 8.6.1.1 | 7.3.3.1, 8.3.3.1 (εt ≥ 0,004) |
 
+| Detailing SRPMK | Balok | Kolom |
+|---|---|---|
+| Daerah sengkang rapat | 18.6.4.1 (2h) | 18.7.5.1 (ℓo) |
+| Spasi sengkang | 18.6.4.4, 18.6.4.6 | 18.7.5.3, 18.7.5.5 |
+| Pengekang Ash | - | 18.7.5.4 |
+| Sambungan lewatan | 18.6.3.3 | 18.7.4.3 |
+
 Daftar lengkapnya ada di `PASAL` dalam [sni2847.py](sni2847.py).
 
 ## Batasan
 
 - Hasilnya adalah **batas menurut pasal**, bukan kebutuhan tulangan dari Mu, Vu, Tu, atau interaksi Pu-Mu.
 - Berlaku untuk beton normal nonprategang. As maksimum balok dan pelat dihitung sebagai tulangan tunggal.
+- Potongan memanjang memakai tulangan minimum. Panjang penyaluran, panjang sambungan, dan titik henti batang belum dihitung.
 - Kolom bundar memakai sengkang bundar; tulangan spiral belum didukung.
 - SNI tidak menetapkan batas tebal untuk pelat 2 lapis. Saran 2 lapis pada tebal lebih dari 250 mm adalah analogi dari aturan dinding (11.7.2.3).
 - Pers. 22.5.1.2 pada naskah SNI yang dirujuk tercetak 0,066√f'c. Program memakai 0,66√f'c sesuai ACI 318M-14.
@@ -68,7 +78,7 @@ Daftar lengkapnya ada di `PASAL` dalam [sni2847.py](sni2847.py).
 | File | Isi |
 |---|---|
 | `sni2847.py` | Rumus dan daftar pasal, tanpa tampilan |
-| `gambar.py` | Penyusunan batang dan gambar penampang |
+| `gambar.py` | Penyusunan batang, gambar penampang, dan potongan memanjang |
 | `kalkulator_sni.py` | Tampilan aplikasi |
 | `index.html` | Versi web: hitungan, gambar, dan tampilan dalam satu file |
 | `test_sni2847.py` | Pengujian terhadap hitungan tangan |

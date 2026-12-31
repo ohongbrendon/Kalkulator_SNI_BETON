@@ -1,8 +1,8 @@
 """Uji hitungan terhadap angka hitung tangan.  Jalankan: python -m unittest"""
 import unittest
 
-from gambar import susun
-from sni2847 import PASAL, beta1, hitung_balok, hitung_kolom, hitung_pelat, rasio_susut
+from gambar import susun, susun_panjang
+from sni2847 import PASAL, beta1, hitung_balok, hitung_kolom, hitung_pelat, letak_sengkang, rasio_susut
 
 
 def nilai(r, uraian):
@@ -137,6 +137,62 @@ class Gambar(unittest.TestCase):
         self.assertAlmostEqual(s["batang"][1][0] - s["batang"][0][0], 240)
 
 
+class Memanjang(unittest.TestCase):
+    def test_balok(self):
+        r = hitung_balok(300, 500, 30, 420, ln=6000)
+        self.assertEqual(nilai(r, "► Daerah sengkang rapat"), "1.000 mm")
+        # 50 + 9*110 = 1040 ≥ 1000 -> 10 per ujung; sisa 3920/220 = 17,8 -> 18 ruas, 17 di dalam
+        self.assertEqual(nilai(r, "► Jumlah sengkang"), "37 buah")
+        self.assertEqual(nilai(r, "Sambungan lewatan"), "s ≤ 100 mm")
+
+    def test_kolom(self):
+        def lo(b, h, lu):
+            return nilai(hitung_kolom(b, h, lu=lu), "► Panjang daerah rapat")
+        self.assertEqual(lo(400, 400, 2400), "450 mm")
+        self.assertEqual(lo(400, 700, 3500), "700 mm")
+        self.assertEqual(lo(400, 400, 3600), "600 mm")
+
+    def test_ash(self):
+        r = hitung_kolom(500, 500, db=22, ds=13, kaki_b=4, kaki_h=4, hx=200)
+        # 0,3*(250000/176400-1)*30/420 * 125 * 420 = 469,4; 4D13 = 530,9
+        self.assertEqual(nilai(r, "► Ash perlu / terpasang (kaki ∥ h)"), "469 / 531 mm²")
+
+    def test_letak(self):
+        """Spasi tidak pernah melebihi batas, simetris, dan zona ujung tertutup sengkang rapat."""
+        for L in range(600, 9000, 370):
+            for zona in (0, 450, 1000, 2400):
+                for s1, s2 in ((80, 150), (110, 220), (150, 150)):
+                    p = letak_sengkang(L, zona, s1, s2, 50)
+                    x = p["x"]
+                    self.assertAlmostEqual(x[0], 50)
+                    self.assertAlmostEqual(x[-1], L - 50)
+                    self.assertEqual(len(x), p["ujung"] if p["penuh"] else 2 * p["ujung"] + p["tengah"])
+                    for a, b in zip(x, x[1:]):
+                        rapat = a < zona - 1e-6 or b > L - zona + 1e-6
+                        self.assertTrue(0 < b - a <= (s1 if rapat else s2) + 1e-6, (L, zona, s1, a, b))
+                    for a, b in zip(x, reversed(x)):
+                        self.assertAlmostEqual(a + b, L)
+
+    def test_ujung_tidak_lebih_jarang(self):
+        for b in range(300, 900, 50):
+            for db in (16, 22, 32):
+                for s in (0, 1, 2):
+                    g = hitung_kolom(b, b, db=db, ds=13, sistem=s).gambar
+                    self.assertLessEqual(g["s1"], g["s2"])
+
+    def test_tanpa_panjang(self):
+        self.assertIsNone(hitung_balok(300, 500, 30, 420).gambar["panjang"])
+        with self.assertRaises(ValueError):
+            hitung_balok(300, 500, 30, 420, ln=100)
+
+    def test_gambar(self):
+        for r in (hitung_balok(300, 500, 30, 420, ln=6000), hitung_kolom(500, 500, lu=3500)):
+            s = susun_panjang(r.gambar, 340)
+            self.assertEqual(sum(g[0] == "sengkang" for g in s["garis"]), len(r.gambar["panjang"]["x"]))
+            for x, y, w, h in s["kotak"]:
+                self.assertTrue(0 <= x and x + w <= 340 and 0 <= y and y + h <= s["tinggi"])
+
+
 class LapisPelat(unittest.TestCase):
     def lapis(self, **kw):
         r = hitung_pelat(**{"h": 120, "fc": 30, "fy": 420, **kw})
@@ -175,7 +231,7 @@ class Umum(unittest.TestCase):
 
     def test_semua_pasal_terdaftar(self):
         for s in (0, 1, 2):
-            for r in (hitung_balok(300, 500, 30, 420, sistem=s), hitung_kolom(500, 500, sistem=s),
+            for r in (hitung_balok(300, 500, 30, 420, sistem=s, ln=6000), hitung_kolom(500, 500, sistem=s, lu=3500),
                       hitung_kolom(500, bulat=True, sistem=s),
                       hitung_pelat(120, 30, 420, dua_arah=bool(s))):
                 for p in r.pasal_dipakai():

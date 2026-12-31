@@ -52,21 +52,37 @@ PASAL = {
                        "karena jumlah tulangan menjadi dua kali lipat di daerah sambungan."),
     "10.6.2.2": (216, "Av,min kolom: terbesar dari 0,062√f'c·bw·s/fyt dan 0,35bw·s/fyt."),
     "10.7.3.1": (216, "Jumlah minimum batang: 4 dalam sengkang ikat segi empat atau lingkaran."),
+    "10.7.6.2": (221, "Kolom: sengkang paling bawah dan paling atas dipasang tidak lebih dari setengah spasi sengkang "
+                      "dari muka pondasi, pelat, atau tulangan horizontal terbawah komponen di atasnya."),
     "10.7.6.5.2": (223, "Spasi maksimum tulangan geser kolom. Vs ≤ 0,33√f'c·bw·d: d/2 dan 600 mm. "
                         "Vs lebih besar: d/4 dan 300 mm."),
     "18.4.2.1": (369, "Balok SRPMM: paling sedikit dua batang menerus di sisi atas dan bawah."),
-    "18.4.2.4": (370, "Sengkang ujung balok SRPMM sepanjang 2h: terkecil dari d/4, 8db, 24ds, 300 mm."),
+    "18.4.2.4": (370, "Sengkang ujung balok SRPMM sepanjang 2h dari muka tumpuan: terkecil dari d/4, 8db, 24ds, "
+                      "300 mm. Sengkang pertama tidak lebih dari 50 mm dari muka tumpuan."),
     "18.4.2.5": (370, "Balok SRPMM: spasi sengkang tidak lebih dari d/2 sepanjang bentang."),
     "18.4.3.3": (372, "Sengkang ujung kolom SRPMM sepanjang ℓo: terkecil dari 8db, 24ds, "
-                      "setengah dimensi terkecil kolom, 300 mm."),
-    "18.6.2.1": (377, "Balok SRPMK: bw sekurangnya nilai terkecil dari 0,3h dan 250 mm."),
+                      "setengah dimensi terkecil kolom, 300 mm. ℓo: terbesar dari ℓu/6, dimensi terbesar "
+                      "penampang, dan 450 mm."),
+    "18.4.3.4": (372, "Kolom SRPMM: sengkang pertama tidak lebih dari so/2 dari muka joint."),
+    "18.6.2.1": (377, "Balok SRPMK: bentang bersih ℓn minimal 4d; bw sekurangnya nilai terkecil dari 0,3h dan 250 mm."),
     "18.6.3.1": (378, "Balok SRPMK: minimal dua batang menerus atas dan bawah; As tidak kurang dari "
                       "9.6.1.2; rasio tulangan tidak melebihi 0,025, baik atas maupun bawah."),
-    "18.6.4.4": (381, "Sengkang pengekang balok SRPMK: terkecil dari d/4, 6db, 150 mm."),
+    "18.6.3.2": (379, "Balok SRPMK: di muka joint Mn positif ≥ ½ Mn negatif; di setiap penampang Mn positif dan "
+                      "negatif ≥ ¼ Mn maksimum di muka kedua joint."),
+    "18.6.3.3": (379, "Sambungan lewatan balok SRPMK: tidak boleh di dalam joint, dalam jarak 2h dari muka joint, atau "
+                      "2h dari penampang leleh. Sengkang sepanjang sambungan: spasi terkecil dari d/4 dan 100 mm."),
+    "18.6.4.1": (380, "Balok SRPMK: sengkang pengekang sepanjang 2h dari muka kolom di kedua ujung, dan 2h di kedua "
+                      "sisi penampang yang mungkin leleh."),
+    "18.6.4.4": (381, "Sengkang pengekang balok SRPMK: terkecil dari d/4, 6db, 150 mm. Sengkang pertama tidak lebih "
+                      "dari 50 mm dari muka kolom."),
     "18.6.4.6": (381, "Balok SRPMK di luar daerah pengekangan: spasi tidak lebih dari d/2."),
     "18.7.2.1": (385, "Kolom SRPMK: dimensi terkecil tidak kurang dari 300 mm; rasio sisi tidak kurang dari 0,4."),
     "18.7.4.1": (386, "Kolom SRPMK: Ast tidak kurang dari 0,01Ag dan tidak lebih dari 0,06Ag."),
     "18.7.4.2": (386, "Kolom SRPMK dengan sengkang bundar: minimal 6 batang longitudinal."),
+    "18.7.4.3": (386, "Kolom SRPMK: sambungan lewatan hanya di daerah tengah tinggi kolom, sebagai sambungan tarik, "
+                      "dan dilingkupi sengkang sesuai 18.7.5.2 dan 18.7.5.3."),
+    "18.7.5.1": (386, "Pengekang kolom SRPMK sepanjang ℓo dari tiap muka joint: terbesar dari tinggi penampang kolom, "
+                      "ℓu/6, dan 450 mm (386-387)."),
     "18.7.5.2": (387, "Kolom SRPMK: hx tidak melebihi 350 mm. Bila Pu > 0,3Ag·f'c atau f'c > 70 MPa, "
                       "setiap batang harus ditumpu lateral dan hx tidak melebihi 200 mm (hlm. 387-388)."),
     "18.7.5.3": (389, "Spasi pengekang kolom SRPMK: terkecil dari ¼ dimensi terkecil, 6db, dan "
@@ -204,10 +220,44 @@ def _bulat_spasi(s):
     return max(5, floor(s / 5 + 1e-9) * 5)
 
 
+def letak_sengkang(panjang, zona, s1, s2, awal):
+    """Letak sengkang diukur dari muka tumpuan: spasi s1 sepanjang zona di kedua ujung, sisanya ≤ s2."""
+    n1 = max(0, ceil((zona - awal) / s1 - 1e-9))
+    tepi = awal + n1 * s1                       # sengkang rapat terakhir, tidak kurang dari zona
+    sisa = panjang - 2 * tepi
+    if sisa <= 0:                               # kedua zona bertemu: rapat sepanjang bentang
+        n = max(1, ceil((panjang - 2 * awal) / s1 - 1e-9))
+        x = [awal + (panjang - 2 * awal) * i / n for i in range(n + 1)]
+        return dict(panjang=panjang, zona=zona, penuh=True, ujung=n + 1, tengah=0,
+                    s_tengah=(panjang - 2 * awal) / n, x=x)
+    n2 = ceil(sisa / s2 - 1e-9)
+    kiri = [awal + i * s1 for i in range(n1 + 1)]
+    x = kiri + [tepi + sisa * i / n2 for i in range(1, n2)] + [panjang - v for v in reversed(kiri)]
+    return dict(panjang=panjang, zona=zona, penuh=False, ujung=n1 + 1, tengah=n2 - 1, s_tengah=sisa / n2, x=x)
+
+
+def _cek_panjang(v, nama):
+    if v and not 500 <= v <= 50_000:
+        raise ValueError(f"{nama} harus antara 500 dan 50.000 mm, atau 0 bila tanpa potongan memanjang.")
+
+
+def _baris_letak(r, p, s1):
+    if p["penuh"]:
+        ket = f"{p['ujung']} @{f(p['s_tengah'])} sepanjang bentang"
+        r.catatan.append(f"Daerah rapat dari kedua ujung bertemu: pasang s ≤ {s1} mm sepanjang bentang.")
+    elif p["zona"]:
+        ket = f"ujung 2 × {p['ujung']} @{s1}; tengah {p['tengah']} @{f(p['s_tengah'])}"
+    else:
+        ket = f"merata @{f(p['s_tengah'])}"
+    r.tambah("► Jumlah sengkang", f"{len(p['x'])} buah", ket)
+
+
 # ------------------------------------------------------------------ BALOK
 def hitung_balok(b, h, fc, fy, fyt=420, selimut=40, db=19, ds=10, kaki=2,
-                 lapis=1, dagg=20, bf=0, sistem=2, nama="Balok"):
-    """bf diisi hanya untuk balok statis tertentu dengan sayap tertarik."""
+                 lapis=1, dagg=20, bf=0, sistem=2, nama="Balok", ln=0):
+    """bf diisi hanya untuk balok statis tertentu dengan sayap tertarik.
+    ln = bentang bersih untuk potongan memanjang; 0 = tidak dihitung."""
+    _cek_panjang(ln, "ln")
     _positif(b=b, h=h, fc=fc, fy=fy, fyt=fyt, selimut=selimut, db=db, ds=ds, kaki=kaki, dagg=dagg)
     if lapis not in (1, 2):
         raise ValueError("Jumlah lapis tulangan harus 1 atau 2.")
@@ -292,8 +342,25 @@ def hitung_balok(b, h, fc, fy, fyt=420, selimut=40, db=19, ds=10, kaki=2,
         r.tambah("► s maks sengkang", f"{s2} mm", ket, ps)
         r.sengkang = f"{kaki}D{f(ds)}-{s2}"
 
+    panjang = None
+    if ln:
+        zona = 2 * h if sistem else 0
+        if sistem:
+            r.tambah("► Daerah sengkang rapat (2h)", f"{f(zona)} mm", f"2 × {f(h)}, dari muka kolom di kedua ujung",
+                     "18.6.4.1" if sistem == 2 else "18.4.2.4")
+            r.tambah("Sengkang pertama", "≤ 50 mm", "dari muka kolom", ps)
+        panjang = letak_sengkang(ln, zona, s1 if sistem else s2, s2, 50)
+        _baris_letak(r, panjang, s1)
+        if sistem == 2:
+            r.tambah("Sambungan lewatan", f"s ≤ {_bulat_spasi(min(d / 4, 100, s_av))} mm",
+                     "hanya di luar 2h dari muka kolom; min(d/4; 100)", "18.6.3.3")
+            r.tambah("Momen positif di muka kolom", "Mn+ ≥ ½ Mn−", "di penampang lain ≥ ¼ Mn maksimum", "18.6.3.2")
+            if ln < 4 * d:
+                r.catatan.append(f"ℓn = {f(ln)} mm kurang dari 4d = {f(4 * d)} mm (18.6.2.1).")
+
     r.gambar = dict(jenis="balok", b=b, h=h, selimut=selimut, db=db, ds=ds, kaki=kaki, lapis=lapis,
-                    muat=muat, nmin=nmin, nmaks=nmax, natas=nmin if sistem == 2 else 2, sengkang=r.sengkang)
+                    muat=muat, nmin=nmin, nmaks=nmax, natas=nmin if sistem == 2 else 2, sengkang=r.sengkang,
+                    s1=s1 if sistem else s2, s2=s2, sistem=sistem, panjang=panjang)
     _cek_bahan(r, fc, fy, sistem, fyt)
     if sistem == 2 and b < min(0.3 * h, 250):
         r.catatan.append(f"b kurang dari {f(min(0.3 * h, 250))} mm (18.6.2.1).")
@@ -307,13 +374,15 @@ def hitung_balok(b, h, fc, fy, fyt=420, selimut=40, db=19, ds=10, kaki=2,
 # ------------------------------------------------------------------ KOLOM
 def hitung_kolom(b, h=0, fc=30, fy=420, fyt=420, selimut=40, db=19, ds=10,
                  kaki_b=2, kaki_h=2, hx=350, nl=8, pu=0, dagg=20,
-                 bulat=False, sistem=2, nama="Kolom"):
+                 bulat=False, sistem=2, nama="Kolom", lu=0):
     """Kolom persegi b×h, atau bundar berdiameter b (bulat=True).
 
     kaki_b / kaki_h : jumlah kaki sengkang yang sejajar sisi b / sisi h
     hx              : jarak terbesar antar batang yang ditumpu lateral
     nl              : jumlah batang sekeliling inti yang ditumpu lateral
+    lu              : tinggi bersih kolom untuk potongan memanjang; 0 = tidak dihitung
     """
+    _cek_panjang(lu, "lu")
     if bulat:
         h = b
     _positif(b=b, h=h, fc=fc, fy=fy, fyt=fyt, selimut=selimut, db=db, ds=ds,
@@ -371,8 +440,9 @@ def hitung_kolom(b, h=0, fc=30, fy=420, fyt=420, selimut=40, db=19, ds=10,
         s_ujung, ket, ps = min(kecil / 4, 6 * db, so), f"min(dim/4; 6db; so = {f(so)})", "18.7.5.3"
         s_tengah, ket2, ps2 = min(6 * db, 150, s_ikat), "min(6db; 150)", "18.7.5.5"
     elif sistem == 1:
-        s_ujung, ket, ps = min(8 * db, 24 * ds, kecil / 2, 300), "min(8db; 24ds; dim/2; 300)", "18.4.3.3"
         s_tengah, ket2, ps2 = min(s_ikat, s_geser), "min(16db; 48ds; dim; d/2; 600)", "25.7.2.1; 10.7.6.5.2"
+        s_ujung = min(8 * db, 24 * ds, kecil / 2, 300, s_tengah)    # ujung tidak lebih jarang dari tengah
+        ket, ps = "min(8db; 24ds; dim/2; 300; s tengah)", "18.4.3.3"
     else:
         s_ujung = s_tengah = min(s_ikat, s_geser)
         ket = ket2 = "min(16db; 48ds; dim; d/2; 600)"
@@ -424,6 +494,15 @@ def hitung_kolom(b, h=0, fc=30, fy=420, fyt=420, selimut=40, db=19, ds=10,
                 r.catatan.append(f"hx = {f(hx)} mm melebihi {hx_maks} mm (18.7.5.2).")
 
     s1, s2 = _bulat_spasi(s_ujung), _bulat_spasi(s_tengah)
+    if sistem == 2:
+        if bulat:
+            r.tambah("► ρs perlu / terpasang", f"{f(rs, 5)} / {f(4 * luas(ds) / (bc * s1), 5)}",
+                     f"terpasang 4 × {f(luas(ds), 1)}/({f(bc)} × {s1})", "18.7.5.4")
+        else:
+            for arah, kaki, lebar in (("h", kaki_h, bc), ("b", kaki_b, hc)):
+                r.tambah(f"► Ash perlu / terpasang (kaki ∥ {arah})",
+                         f"{f(ras * s1 * lebar)} / {f(kaki * luas(ds))} mm²",
+                         f"perlu {f(ras, 5)} × {s1} × {f(lebar)}; terpasang {kaki}D{f(ds)}", "18.7.5.4")
     if sistem:
         r.tambah("► s maks ujung (ℓo)", f"{s1} mm", ket + (" dan Ash" if sistem == 2 else ""), ps)
         r.tambah("► s maks tengah", f"{s2} mm", ket2, ps2)
@@ -431,8 +510,22 @@ def hitung_kolom(b, h=0, fc=30, fy=420, fyt=420, selimut=40, db=19, ds=10,
     else:
         r.tambah("► s maks sengkang", f"{s1} mm", ket, ps)
         r.sengkang = f"D{f(ds)}-{s1}"
+
+    panjang = None
+    if lu:
+        zona = max(b, h, lu / 6, 450) if sistem else 0
+        if sistem:
+            r.tambah("► Panjang daerah rapat ℓo", f"{f(zona)} mm", f"maks({f(max(b, h))}; {f(lu)}/6; 450), di kedua ujung",
+                     "18.7.5.1" if sistem == 2 else "18.4.3.3")
+        r.tambah("Sengkang pertama", f"≤ {f(s1 / 2, 1)} mm", "s ujung/2, dari muka joint",
+                 "18.4.3.4" if sistem == 1 else "10.7.6.2")
+        panjang = letak_sengkang(lu, zona, s1, s2, min(50, s1 / 2))
+        _baris_letak(r, panjang, s1)
+        if sistem == 2:
+            r.tambah("Sambungan lewatan", f"s ≤ {min(sb, s2)} mm", "hanya di daerah tengah tinggi kolom", "18.7.4.3; 18.7.5.3")
     r.gambar = dict(jenis="kolom", b=b, h=h, selimut=selimut, db=db, ds=ds, bulat=bulat, muat=muat,
-                    nb=nb, nh=nh, kaki_b=kaki_b, kaki_h=kaki_h, nmin=nmin, nmaks=nmax, sengkang=r.sengkang)
+                    nb=nb, nh=nh, kaki_b=kaki_b, kaki_h=kaki_h, nmin=nmin, nmaks=nmax, sengkang=r.sengkang,
+                    s1=s1, s2=s2, sistem=sistem, panjang=panjang)
     _cek_bahan(r, fc, fy, sistem, fyt)
     r.catatan.append("Spasi sengkang adalah batas detailing; kebutuhan dari Vu harus dihitung terpisah.")
     return r

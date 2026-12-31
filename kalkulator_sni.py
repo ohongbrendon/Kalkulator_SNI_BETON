@@ -7,7 +7,7 @@ import csv
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from gambar import lukis
+from gambar import lukis, lukis_panjang
 from sni2847 import DAERAH, PASAL, SISTEM, f, hitung_balok, hitung_kolom, hitung_pelat
 
 # (kunci, label, nilai awal)
@@ -19,6 +19,7 @@ MEDAN = {
         ("db", "D longitudinal (mm)", "19"), ("ds", "D sengkang (mm)", "10"),
         ("kaki", "Jumlah kaki sengkang", "2"), ("lapis", "Lapis tulangan (1/2)", "1"),
         ("dagg", "Agregat maks. (mm)", "20"), ("bf", "bf sayap tertarik* (mm)", "0"),
+        ("ln", "Bentang bersih ℓn (mm)", "6000"),
     ],
     "Kolom": [
         ("nama", "Nama", "K1"), ("b", "Lebar b / diameter (mm)", "500"), ("h", "Tinggi h (mm)", "500"),
@@ -28,6 +29,7 @@ MEDAN = {
         ("kaki_b", "Kaki sengkang ∥ b", "4"), ("kaki_h", "Kaki sengkang ∥ h", "4"),
         ("hx", "hx (mm)", "200"), ("nl", "Batang ditumpu lateral nl", "12"),
         ("pu", "Pu tekan (kN)", "0"), ("dagg", "Agregat maks. (mm)", "20"),
+        ("lu", "Tinggi bersih ℓu (mm)", "3500"),
     ],
     "Pelat": [
         ("nama", "Nama", "S1"), ("h", "Tebal (mm)", "120"), ("fc", "f'c (MPa)", "30"),
@@ -91,8 +93,8 @@ class Aplikasi(tk.Tk):
         self.mode = tk.IntVar(value=0)
         pilih = ttk.Frame(panel)
         pilih.pack()
-        ttk.Label(pilih, text="Susunan tulangan:").pack(side="left")
-        for i, t in enumerate(("Minimum", "Maksimum")):
+        ttk.Label(pilih, text="Gambar:").pack(side="left")
+        for i, t in enumerate(("Minimum", "Maksimum", "Memanjang")):
             ttk.Radiobutton(pilih, text=t, variable=self.mode, value=i, command=self.lukis).pack(side="left", padx=4)
         self.kanvas = tk.Canvas(panel, width=330, height=300, background="white",
                                 highlightthickness=1, highlightbackground="#bbbbbb")
@@ -206,7 +208,11 @@ class Aplikasi(tk.Tk):
         return rekap, r
 
     def lukis(self):
-        lukis(self.kanvas, self.hasil.gambar if self.hasil else None, self.mode.get() == 1)
+        g = self.hasil.gambar if self.hasil else None
+        if self.mode.get() == 2:
+            lukis_panjang(self.kanvas, g)
+        else:
+            lukis(self.kanvas, g, self.mode.get() == 1)
 
     def tampilkan(self, r):
         self.hasil = r
